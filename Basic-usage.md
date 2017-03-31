@@ -1,14 +1,10 @@
-* [Basic usage](basic-usage)
-    * [gamee.gameInit](#gameegameinit)
-    * [gamee.gameReady](#gameegameready)
-    * [gamee.updateScore](#gameeupdatescore)
-    * [gamee.gameOver](#gameegameover)
-    * [gamee.emitter](#gameeemitter)
-
-***
-
-## Basic usage
 Each game must call basic function at some point. Also it must implement event listeners on gamee.emitter object. 
+
+* [gamee.gameInit](#gameegameinit)
+* [gamee.gameReady](#gameegameready)
+* [gamee.updateScore](#gameeupdatescore)
+* [gamee.gameOver](#gameegameover)
+* [gamee.emitter](#gameeemitter)
 
 ***
 
