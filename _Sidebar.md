@@ -1,4 +1,4 @@
-1. [Setup](1)
+1. [Setup](home)
 2. [Assets](2)
 3. [Test, Publish, Share](3)
 4. [Best Practices](4)
