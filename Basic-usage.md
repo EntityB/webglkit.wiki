@@ -105,17 +105,20 @@ gamee.emitter.addEventListener("pause", function() {
 ... // your code to pause the game
 }); 
 
-// Will be emitted after user resumes the game after pause or GameeApp suspension. 
+// Will be emitted after user resumes the game after 
+// pause or GameeApp suspension. 
 gamee.emitter.addEventListener("unpause", function() {
 ... // your code to unpause the game
 });
 
-// Will be emitted when user clicks the mute button and the game must mute all game sounds.
+// Will be emitted when user clicks the mute button 
+// and the game must mute all game sounds.
 gamee.emitter.addEventListener("mute", function() {
 ... // your code to make game silent
 });
 
-// Will be emitted when user clicks the unmute button and the game should unmute all game sounds.
+// Will be emitted when user clicks the unmute button
+// and the game should unmute all game sounds.
 gamee.emitter.addEventListener("unmute", function() {
 ... // your code to make game produce sound again
 });
