@@ -13,7 +13,8 @@ Initial handshake method, game notifies Gamee platform about its existence. Afte
 In this phase, game is covered with half transparent layer.  
 
 **Simplest example**
-    
+
+```javascript
     // signature: controller, controllerOptions, gameCapabilities, callback
     gamee.gameInit("OneButton", {}, [], function(error, data) {
         if(error !== null)
@@ -23,6 +24,7 @@ In this phase, game is covered with half transparent layer.
         var sound = data.sound;
     ... // your code that should make game ready
     });
+```
 
 ***
 
