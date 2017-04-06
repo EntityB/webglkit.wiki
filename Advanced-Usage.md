@@ -1,6 +1,7 @@
 Gamee framework also provides other functionalities that might be helpful. Using them is optional. 
 
 * [gamee.gameInit](#gameegameinit-adv)
+* [gamee.updateScore](#gameeupdatescore-adv)
 * [gamee.gameLoadingProgress](#gameegameloadingprogress)
 * [gamee.gameSave](#gameegamesave)
 * [gamee.requestSocial](#gameerequestsocial)
@@ -14,24 +15,43 @@ In advance gameInit might pass gameCapabilities array which might contain "saveS
 
 **Passing capabilities example**
     
-    var capabilities = ["saveState", "replay", "ghostMode", "social"];
+```javascript
+var capabilities = ["saveState", "replay", "ghostMode", "social"];
 
-    // signature: controller, controllerOptions, gameCapabilities, callback
-    gamee.gameInit("OneButton", {}, capabilities, function(error, data) {
-        if(error !== null)
-            throw error;
+// signature: controller, controllerOptions, gameCapabilities, callback
+gamee.gameInit("OneButton", {}, capabilities, function(error, data) {
+    if(error !== null)
+        throw error;
 
-        var myController = data.controller;
-        var sound = data.sound;
+    var myController = data.controller;
+    var sound = data.sound;
 
-        // based on game capabilities, you will obtain additional data
-        var saveState = data.saveState;  // data is string
-        var replayData = data.replayData; // data is object
-        var ghostData = data.replayData;
-        var socialData = data.socialData; // data is object
+    // based on game capabilities, you will obtain additional data
+    var saveState = data.saveState;  // data is string
+    var replayData = data.replayData; // data is object
+    var ghostData = data.replayData;
+    var socialData = data.socialData; // data is object
 
-    ... // your code that should make game ready
-    });
+... // your code that should make game ready
+});
+```
+
+***
+
+### <a name="gameeupdatescore-adv"></a>gamee.updateScore
+`updateScore` can be used to send ghost score
+
+**Passing ghost score**
+    
+**Another usage**
+
+```javascript
+// signature score, ghostSign, callback
+gamee.updateScore(10, true, function(error) {
+    if(error !== null)
+        throw error;
+});
+```
 
 ***
 
@@ -40,7 +60,9 @@ This currently works only with Facebook. Report the progress of initial resource
 
 **Complete usage**
 
-    gamee.gameLoadingProgress(50); // Assets are 50% loaded
+```javascript
+gamee.gameLoadingProgress(50); // Assets are 50% loaded
+```
 
 ***
 
@@ -48,11 +70,15 @@ This currently works only with Facebook. Report the progress of initial resource
 
 **Simplest usage**
 
-    gamee.gameSave(data, opt_share, opt_cb)
+```javascript
+gamee.gameSave(data, opt_share, opt_cb)
+```
 
 **Complete usage**
 
-    gamee.gameSave(data, opt_share, opt_cb)
+```javascript
+gamee.gameSave(data, opt_share, opt_cb)
+```
 
 ***
 
@@ -61,12 +87,14 @@ Will get more social data about Gamee players.
 
 **Complete usage**
 
-    gamee.requestSocial(function(error, data) {
-        if (data && data.friends) {
-            data.friends.forEach(function (friend) {
-                console.log(friend); // { name : "playerName", avatar : "url?", highScore: 1000 }
-        }
-    });
+```javascript
+gamee.requestSocial(function(error, data) {
+    if (data && data.friends) {
+        data.friends.forEach(function (friend) {
+            console.log(friend); // { name : "playerName", avatar : "url?", highScore: 1000 }
+    }
+});
+```
 
 ***
 
@@ -75,14 +103,16 @@ In addition, gameOver might send data that might be later used for replay or for
 
 **Complete usage**
 
-    var replayData = {};
-    
-    ... // assign something to replay data
-	
-    gamee.gameOver(replayData, function(error) {
-        if(error !== null)
-            throw error;
-    });
+```javascript
+var replayData = {};
+
+... // assign something to replay data
+
+gamee.gameOver(replayData, function(error) {
+    if(error !== null)
+        throw error;
+});
+```
 
 ***
 
@@ -91,15 +121,17 @@ Some events like "start" comes with params. In addition this object emits also o
 
 **Complete usage**
 
-    // Will be emitted when user will start game or restart it. 
-    gamee.emitter.addEventListener("start", function() {
-    ... // your code to start
-    }); 
+```javascript
+// Will be emitted when user will start game or restart it. 
+gamee.emitter.addEventListener("start", function() {
+... // your code to start
+}); 
 
-    gamee.emitter.addEventListener("ghostHide", function() {
-    ... // your code to hide anything related to ghost in game. 
-    });
+gamee.emitter.addEventListener("ghostHide", function() {
+... // your code to hide anything related to ghost in game. 
+});
 
-    gamee.emitter.addEventListener("ghostShow", function() {
-    ... // your code to show anything related to ghost in game again.
-    });
+gamee.emitter.addEventListener("ghostShow", function() {
+... // your code to show anything related to ghost in game again.
+});
+```
