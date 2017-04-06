@@ -58,7 +58,7 @@ Updates the score making it visible for player. Also score is being saved. Shoul
 gamee.updateScore(10); // set score to 10
 ```
 
-**Complete usage**
+**Another usage**
 
 ```javascript
 gamee.updateScore(10, function(error) {
