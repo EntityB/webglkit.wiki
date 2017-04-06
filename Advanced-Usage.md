@@ -42,8 +42,6 @@ gamee.gameInit("OneButton", {}, capabilities, function(error, data) {
 `updateScore` can be used to send ghost score
 
 **Passing ghost score**
-    
-**Another usage**
 
 ```javascript
 // signature score, ghostSign, callback
