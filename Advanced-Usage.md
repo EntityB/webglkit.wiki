@@ -89,7 +89,8 @@ Will get more social data about Gamee players.
 gamee.requestSocial(function(error, data) {
     if (data && data.friends) {
         data.friends.forEach(function (friend) {
-            console.log(friend); // { name : "playerName", avatar : "url?", highScore: 1000 }
+            console.log(friend); 
+            // { name : "playerName", avatar : "url?", highScore: 1000 }
     }
 });
 ```
