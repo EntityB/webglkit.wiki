@@ -90,36 +90,46 @@ gamee.gameOver(function(error) {
 ***
 
 ### gamee.emitter
-Emitting these major events: "start", "pause", "unpause", "mute" and "unmute". 
+Emitting these major events: "start", "pause", "resume", "mute" and "unmute". 
 
 **Simplest usage**
  
  ```javascript
 // Will be emitted when user will start game or restart it. 
-gamee.emitter.addEventListener("start", function() {
-... // your code to start
+gamee.emitter.addEventListener("start", function(event) {
+    ... // your code to start
+
+    event.detail.callback();
 }); 
 
 // Will be emitted when user paused the game. 
-gamee.emitter.addEventListener("pause", function() {
-... // your code to pause the game
+gamee.emitter.addEventListener("pause", function(event) {
+    ... // your code to pause the game
+
+    event.detail.callback();
 }); 
 
 // Will be emitted after user resumes the game after 
 // pause or GameeApp suspension. 
-gamee.emitter.addEventListener("unpause", function() {
-... // your code to unpause the game
+gamee.emitter.addEventListener("resume", function(event) {
+    ... // your code to unpause the game
+
+    event.detail.callback();
 });
 
 // Will be emitted when user clicks the mute button 
 // and the game must mute all game sounds.
-gamee.emitter.addEventListener("mute", function() {
-... // your code to make game silent
+gamee.emitter.addEventListener("mute", function(event) {
+    ... // your code to make game silent
+
+    event.detail.callback();
 });
 
 // Will be emitted when user clicks the unmute button
 // and the game should unmute all game sounds.
-gamee.emitter.addEventListener("unmute", function() {
-... // your code to make game produce sound again
+gamee.emitter.addEventListener("unmute", function(event) {
+    ... // your code to make game produce sound again
+
+    event.detail.callback();
 });
 ```
