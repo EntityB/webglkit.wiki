@@ -125,7 +125,8 @@ Some events like "start" comes with params. In addition this object emits also o
 gamee.emitter.addEventListener("start", function(event) {
     ... // your code to start
     event.detail.opt_replay // if true, game must start as replay
-    event.detail.opt_ghostMode // if true, game must start in ghostMode (unless replay is true)
+    event.detail.opt_ghostMode // if true, game must start in ghostMode 
+                               // (unless replay is true)
     event.detail.opt_resetState // if true, game should toss its current saveState
 
     event.detail.callback();
