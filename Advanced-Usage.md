@@ -1,51 +1,47 @@
-Gamee framework also provides other functionalities that might be helpful. Using them is optional. 
+Each game must call basic function at some point. Also it must implement event listeners on `gamee.emitter` object. 
 
-* [gamee.gameInit](#gameegameinit-adv)
-* [gamee.updateScore](#gameeupdatescore-adv)
-* [gamee.gameLoadingProgress](#gameegameloadingprogress)
-* [gamee.gameSave](#gameegamesave)
-* [gamee.requestSocial](#gameerequestsocial)
-* [gamee.gameOver](#gameegameover-adv)
-* [gamee.emitter](#gameeemitter-adv)
+* [gamee.gameInit](#gameegameinit)
+* [gamee.gameReady](#gameegameready)
+* [gamee.updateScore](#gameeupdatescore)
+* [gamee.gameOver](#gameegameover)
+* [gamee.emitter](#gameeemitter)
 
 ***
 
-### <a name="gameegameinit-adv"></a>gamee.gameInit
-In advance gameInit might pass gameCapabilities array which might contain "saveState", "replay", "ghostMode" and "social". 
+### gamee.gameInit
+Initial handshake method, game notifies Gamee platform about its existence. After calling this command (before callback is being called), game is supposed to listen to [mute and unmute events](#gameeemitter).  
+In this phase, game is covered with half transparent layer.  
 
-**Passing capabilities example**
-    
+**Simplest example**
+
 ```javascript
-var capabilities = ["saveState", "replay", "ghostMode", "social"];
-
 // signature: controller, controllerOptions, gameCapabilities, callback
-gamee.gameInit("OneButton", {}, capabilities, function(error, data) {
+gamee.gameInit("OneButton", {}, [], function(error, data) {
     if(error !== null)
         throw error;
 
     var myController = data.controller;
     var sound = data.sound;
-
-    // based on game capabilities, you will obtain additional data
-    var saveState = data.saveState;  // data is string
-    var replayData = data.replayData; // data is object
-    var ghostData = data.replayData;
-    var socialData = data.socialData; // data is object
-
 ... // your code that should make game ready
 });
 ```
 
 ***
 
-### <a name="gameeupdatescore-adv"></a>gamee.updateScore
-`updateScore` can be used to send ghost score
+### gamee.gameReady
+Being called when game is ready to start. It signals game is able to recevie [start event](#gameeemitter). 
 
-**Passing ghost score**
+
+**Simplest example**
 
 ```javascript
-// signature score, ghostSign, callback
-gamee.updateScore(10, true, function(error) {
+gamee.gameReady();
+```
+
+**Complete usage**
+
+```javascript
+gamee.gameReady(function(error) {
     if(error !== null)
         throw error;
 });
@@ -53,84 +49,87 @@ gamee.updateScore(10, true, function(error) {
 
 ***
 
-### gamee.gameLoadingProgress
-This currently works only with Facebook. Report the progress of initial resource loading.  
+### gamee.updateScore
+Updates the score making it visible for player. Also score is being saved. Should be called with every score change. 
 
-**Complete usage**
+**Simplest example**
 
 ```javascript
-gamee.gameLoadingProgress(50); // Assets are 50% loaded
+gamee.updateScore(10); // set score to 10
+```
+
+**Another usage**
+
+```javascript
+gamee.updateScore(10, function(error) {
+    if(error !== null)
+        throw error;
+});
 ```
 
 ***
 
-### gamee.gameSave
+### gamee.gameOver
+Notifies platform player ended the game. Game will be covered with half transparent layer with end screen again. 
+
+**Simplest example**
+
+```javascript
+gamee.gameOver();
+```
+
+**Another usage**
+
+```javascript
+gamee.gameOver(function(error) {
+    if(error !== null)
+        throw error;
+});
+```
+
+***
+
+### gamee.emitter
+Emitting these major events: "start", "pause", "resume", "mute" and "unmute". 
 
 **Simplest usage**
-
-```javascript
-gamee.gameSave(data, opt_share, opt_cb)
-```
-
-**Complete usage**
-
-```javascript
-gamee.gameSave(data, opt_share, opt_cb)
-```
-
-***
-
-### gamee.requestSocial 
-Will get more social data about Gamee players. 
-
-**Complete usage**
-
-```javascript
-gamee.requestSocial(function(error, data) {
-    if (data && data.friends) {
-        data.friends.forEach(function (friend) {
-            console.log(friend); 
-            // { name : "playerName", avatar : "url?", highScore: 1000 }
-    }
-});
-```
-
-***
-
-### <a name="gameegameover-adv"></a>gamee.gameOver
-In addition, gameOver might send data that might be later used for replay or for ghost mode. 
-
-**Complete usage**
-
-```javascript
-var replayData = {};
-
-... // assign something to replay data
-
-gamee.gameOver(replayData, function(error) {
-    if(error !== null)
-        throw error;
-});
-```
-
-***
-
-### <a name="gameeemitter-adv"></a>gamee.emitter
-Some events like "start" comes with params. In addition this object emits also other events: "ghostHide" and "ghostShow".
-
-**Complete usage**
-
-```javascript
+ 
+ ```javascript
 // Will be emitted when user will start game or restart it. 
-gamee.emitter.addEventListener("start", function() {
-... // your code to start
+gamee.emitter.addEventListener("start", function(event) {
+    ... // your code to start
+
+    event.detail.callback();
 }); 
 
-gamee.emitter.addEventListener("ghostHide", function() {
-... // your code to hide anything related to ghost in game. 
+// Will be emitted when user paused the game. 
+gamee.emitter.addEventListener("pause", function(event) {
+    ... // your code to pause the game
+
+    event.detail.callback();
+}); 
+
+// Will be emitted after user resumes the game after 
+// pause or GameeApp suspension. 
+gamee.emitter.addEventListener("resume", function(event) {
+    ... // your code to unpause the game
+
+    event.detail.callback();
 });
 
-gamee.emitter.addEventListener("ghostShow", function() {
-... // your code to show anything related to ghost in game again.
+// Will be emitted when user clicks the mute button 
+// and the game must mute all game sounds.
+gamee.emitter.addEventListener("mute", function(event) {
+    ... // your code to make game silent
+
+    event.detail.callback();
+});
+
+// Will be emitted when user clicks the unmute button
+// and the game should unmute all game sounds.
+gamee.emitter.addEventListener("unmute", function(event) {
+    ... // your code to make game produce sound again
+
+    event.detail.callback();
 });
 ```
