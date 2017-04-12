@@ -1,4 +1,4 @@
-Each game must call basic function at some point. Also it must implement event listeners on `gamee.emitter` object. 
+Each working game must call basic functions at some point. Also it must implement event listeners on `gamee.emitter` object. 
 
 * [gamee.gameInit](#gameegameinit)
 * [gamee.gameReady](#gameegameready)
